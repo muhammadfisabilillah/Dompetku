@@ -208,7 +208,7 @@ async function transferFunds(fromAccountId, toAccountId, amount, idempotencyKey,
        FROM transfers
        WHERE from_account_id = $1
          AND type = 'TRANSFER'
-         AND (created_at AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Jakarta')::date = $2::date`,
+         AND (created_at AT TIME ZONE 'Asia/Jakarta')::date = $2::date`,
       [fromAccountId, wibDateStr]
     );
     const dailyTotal = Number(dailyResult.rows[0].daily_total);
