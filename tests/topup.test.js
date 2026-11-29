@@ -15,7 +15,7 @@ describe('Topup', () => {
   test('Topup sukses + ledger before/after benar', async () => {
     const acc = await register('Budi', 'budi@test.com');
     const res = await request(app).post(`/accounts/${acc.id}/topup`).set('X-API-Key', acc.api_key).send({ amount: 5000 });
-    expect(res.status).toBe(500);
+    expect(res.status).toBe(201);
     expect(res.body.balance_before).toBe(0);
     expect(res.body.balance_after).toBe(5000);
     expect(res.body.balance).toBe(5000);
