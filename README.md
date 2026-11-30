@@ -3,9 +3,9 @@
 E-Wallet Kantin Kampus — Tubes 1 Komputasi Awan (studi kasus K03).
 
 ## Anggota Kelompok
-- Muhammad Fisabilillah (GitHub: `muhammadfisabilillah`) — Tech Lead / Backend
+- Muhammad Fisabilillah (GitHub: `muhammadfisabilillah`) — Tech Lead / Backend & QA
 - Kemas Ibnu (GitHub: `kemasibnu53`) — DevOps Engineer
-- Muhammadaryaap (GitHub: `Muhammadaryaap`) — Container Engineer + QA & Tech Writer
+- Muhammadaryaap (GitHub: `Muhammadaryaap`) — Container Engineer & Tech Writer
 
 > Nomor kelompok: `9`
 
