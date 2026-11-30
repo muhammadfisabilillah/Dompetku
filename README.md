@@ -78,7 +78,7 @@ Blok `post` mencetak ringkasan sukses/gagal dan membersihkan container test sert
 - Branch `main` hanya diubah lewat pull request (lihat CONTRIBUTING.md)
 
 ## Bukti Pengumpulan
-- Repository GitHub: `[isi link repo]`
-- Jenkins (Ngrok): `[isi link ngrok]`
-- Akun dosen Jenkins: `[isi username/password]`
+- Repository GitHub: `https://github.com/muhammadfisabilillah/Dompetku.git`
+- Jenkins (Ngrok): `https://stock-vocation-barley.ngrok-free.dev`
+- Akun dosen Jenkins: `dosen/dosen123`
 - PDF laporan: `Kelompok<No>_DompetKu_TugasDevOps.pdf`
