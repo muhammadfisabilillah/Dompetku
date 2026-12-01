@@ -5,60 +5,137 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DompetKu - Beranda</title>
   <style>
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; color: #111; }
-    h1 { font-size: 1.5rem; margin-bottom: 1rem; }
-    nav { border-bottom: 1px solid #eee; padding-bottom: 0.75rem; margin-bottom: 1rem; display: flex; gap: 1rem; align-items: center; }
-    nav a { text-decoration: none; color: #2563eb; font-weight: 500; }
-    nav a.active { color: #1d4ed8; }
-    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; background: #fff; }
-    .api-key-bar { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.75rem; margin-bottom: 1rem; font-size: 0.85rem; }
-    .api-key-bar code { font-family: ui-monospace, monospace; background: #fff; padding: 0.15rem 0.3rem; border-radius: 3px; border: 1px solid #cbd5e1; }
-    .result { margin-top: 0.75rem; padding: 0.75rem; border-radius: 4px; font-size: 0.9rem; }
-    .result.ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-    .result.err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.5rem; }
-    th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #eee; }
-    th { font-weight: 600; color: #374151; }
-    .muted { color: #6b7280; font-size: 0.85rem; }
+    :root{
+      --bg:#0f172a; --bg2:#1e293b; --primary:#6366f1; --primary-d:#4f46e5;
+      --card:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0;
+      --ok-bg:#ecfdf5; --ok:#047857; --ok-line:#a7f3d0;
+      --err-bg:#fef2f2; --err:#b91c1c; --err-line:#fecaca;
+      --shadow:0 10px 30px -12px rgba(15,23,42,.25);
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0; font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+      color:var(--text); background:linear-gradient(160deg,#eef2ff 0%,#f8fafc 40%,#eef2ff 100%);
+      min-height:100vh; display:flex; flex-direction:column;
+    }
+    .topbar{
+      background:rgba(255,255,255,.85); backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10;
+    }
+    .topbar .inner{
+      max-width:880px; margin:0 auto; padding:.85rem 1.25rem;
+      display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+    }
+    .brand{display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--text); font-weight:800; font-size:1.15rem;}
+    .brand .logo{
+      width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+      background:linear-gradient(135deg,var(--primary),#8b5cf6); color:#fff; font-weight:900; font-size:1.2rem;
+      box-shadow:0 6px 16px -4px rgba(99,102,241,.6);
+    }
+    nav{display:flex; gap:.35rem; flex-wrap:wrap;}
+    nav a{
+      text-decoration:none; color:var(--muted); font-weight:600; font-size:.9rem;
+      padding:.5rem .85rem; border-radius:999px; transition:.18s;
+    }
+    nav a:hover{background:#eef2ff; color:var(--primary-d);}
+    nav a.active{background:linear-gradient(135deg,var(--primary),#8b5cf6); color:#fff; box-shadow:0 6px 16px -6px rgba(99,102,241,.7);}
+    main{flex:1; width:100%; max-width:880px; margin:0 auto; padding:2rem 1.25rem;}
+    .hero{
+      background:linear-gradient(135deg,#312e81,#4f46e5 60%,#7c3aed);
+      color:#fff; border-radius:22px; padding:2.25rem; margin-bottom:1.5rem; box-shadow:var(--shadow);
+    }
+    .hero h1{font-size:1.9rem; margin:0 0 .5rem; letter-spacing:-.02em;}
+    .hero p{margin:0; opacity:.9; line-height:1.6;}
+    .card{
+      background:var(--card); border:1px solid var(--line); border-radius:18px;
+      padding:1.5rem; margin-bottom:1.25rem; box-shadow:var(--shadow);
+    }
+    .card h2{margin:0 0 .85rem; font-size:1.15rem;}
+    .api-key-bar{
+      background:#f5f3ff; border:1px solid #ddd6fe; border-radius:14px; padding:1rem; margin-bottom:1.25rem;
+    }
+    .api-key-bar strong{display:block; margin-bottom:.5rem; color:var(--primary-d);}
+    .api-key-bar code{
+      font-family:ui-monospace,SFMono-Regular,monospace; background:#fff; padding:.5rem .7rem;
+      border-radius:8px; border:1px solid #c7d2fe; word-break:break-all; font-size:.85rem; display:block;
+    }
+    .btn{
+      display:inline-block; padding:.75rem 1.35rem; border-radius:12px; text-decoration:none;
+      background:linear-gradient(135deg,var(--primary),#8b5cf6); color:#fff; font-weight:700;
+      box-shadow:0 8px 20px -8px rgba(99,102,241,.8); transition:.18s;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 12px 24px -8px rgba(99,102,241,.9);}
+    .features{list-style:none; padding:0; margin:0; display:grid; gap:.75rem;}
+    .features li{
+      display:flex; gap:.75rem; align-items:flex-start; padding:.85rem 1rem;
+      background:#f8fafc; border:1px solid var(--line); border-radius:12px; line-height:1.5;
+    }
+    .features li .dot{
+      flex:0 0 auto; width:26px; height:26px; border-radius:8px; display:grid; place-items:center;
+      background:linear-gradient(135deg,var(--primary),#8b5cf6); color:#fff; font-size:.85rem;
+    }
+    .muted{color:var(--muted); font-size:.9rem;}
+    footer{background:rgba(255,255,255,.7); border-top:1px solid var(--line); padding:1.25rem;}
+    footer .inner{max-width:880px; margin:0 auto; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; color:var(--muted); font-size:.85rem;}
+    @media(max-width:560px){.hero h1{font-size:1.5rem;} main{padding:1.25rem 1rem;}}
   </style>
 </head>
 <body>
-  <nav>
-    <a href="/" class="active">Beranda</a>
-    <a href="/register<%= api_key ? '?api_key=' + api_key : '' %>">Daftar</a>
-    <a href="/balance<%= api_key ? '?api_key=' + api_key : '' %>">Cek Saldo</a>
-    <a href="/topup<%= api_key ? '?api_key=' + api_key : '' %>">Top Up</a>
-    <a href="/transfer<%= api_key ? '?api_key=' + api_key : '' %>">Transfer</a>
-    <a href="/transactions<%= api_key ? '?api_key=' + api_key : '' %>">Riwayat</a>
-  </nav>
-
-  <h1>DompetKu</h1>
-  <p>E-Wallet Kantin Kampus — Tubes 1 Komputasi Awan.</p>
-
-  <% if (api_key) { %>
-    <div class="api-key-bar">
-      <strong>API Key Anda:</strong><br>
-      <code><%- api_key %></code>
+  <header class="topbar">
+    <div class="inner">
+      <a href="/" class="brand"><div class="logo">D</div>DompetKu</a>
+      <nav>
+        <a href="/" class="active">Beranda</a>
+        <a href="/register<%= api_key ? '?api_key=' + api_key : '' %>">Daftar</a>
+        <a href="/balance<%= api_key ? '?api_key=' + api_key : '' %>">Cek Saldo</a>
+        <a href="/topup<%= api_key ? '?api_key=' + api_key : '' %>">Top Up</a>
+        <a href="/transfer<%= api_key ? '?api_key=' + api_key : '' %>">Transfer</a>
+        <a href="/transactions<%= api_key ? '?api_key=' + api_key : '' %>">Riwayat</a>
+      </nav>
     </div>
-    <p>Gunakan API key di atas untuk mengakses fitur saldo, top up, transfer, dan riwayat transaksi.</p>
-  <% } else { %>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>DompetKu</h1>
+      <p>E-Wallet Kantin Kampus &mdash; Tubes 1 Komputasi Awan. Kelola saldo, top up, dan transfer dengan mudah dan aman.</p>
+    </div>
+
+    <% if (api_key) { %>
+      <div class="api-key-bar">
+        <strong>API Key Anda</strong>
+        <code><%- api_key %></code>
+      </div>
+      <div class="card">
+        <h2>Siap Digunakan</h2>
+        <p class="muted" style="margin-top:0">Gunakan API key di atas untuk mengakses fitur saldo, top up, transfer, dan riwayat transaksi.</p>
+        <a href="/balance?api_key=<%- api_key %>" class="btn">Mulai Cek Saldo</a>
+      </div>
+    <% } else { %>
+      <div class="card">
+        <h2>Mulai Sekarang</h2>
+        <p class="muted" style="margin-top:0">Daftar akun baru untuk mendapatkan API key, lalu gunakan untuk mencoba seluruh fitur e-wallet.</p>
+        <a href="/register" class="btn">Daftar Akun Baru</a>
+      </div>
+    <% } %>
+
     <div class="card">
-      <h2>Mulai</h2>
-      <p>Daftar akun baru untuk mendapatkan API key, lalu gunakan untuk mencoba fitur e-wallet.</p>
-      <a href="/register" style="display:inline-block; padding: 0.6rem 1rem; background: #2563eb; color: #fff; border-radius: 4px; text-decoration: none;">Daftar Akun Baru</a>
+      <h2>Fitur Unggulan</h2>
+      <ul class="features">
+        <li><span class="dot">&#128221;</span><span><strong>Registrasi</strong> &mdash; dapatkan API key unik</span></li>
+        <li><span class="dot">&#128176;</span><span><strong>Cek Saldo</strong> &mdash; lihat saldo terkini</span></li>
+        <li><span class="dot">&#10133;</span><span><strong>Top Up</strong> &mdash; isi saldo (min Rp 1.000)</span></li>
+        <li><span class="dot">&#8599;</span><span><strong>Transfer</strong> &mdash; kirim ke akun lain (min Rp 1.000, batas Rp 2.000.000/hari)</span></li>
+        <li><span class="dot">&#128203;</span><span><strong>Riwayat</strong> &mdash; lihat semua transaksi</span></li>
+      </ul>
     </div>
-  <% } %>
+  </main>
 
-  <div class="card">
-    <h2>Fitur</h2>
-    <ul>
-      <li><strong>Registrasi</strong> &rarr; dapatkan API key</li>
-      <li><strong>Cek Saldo</strong> &rarr; lihat saldo terkini</li>
-      <li><strong>Top Up</strong> &rarr; isi saldo (min Rp 1.000)</li>
-      <li><strong>Transfer</strong> &rarr; kirim ke akun lain (min Rp 1.000, batas Rp 2.000.000/hari)</li>
-      <li><strong>Riwayat</strong> &rarr; lihat semua transaksi</li>
-    </ul>
-  </div>
+  <footer>
+    <div class="inner">
+      <span>DompetKu &mdash; E-Wallet Kantin Kampus</span>
+      <span>Tubes 1 Komputasi Awan</span>
+    </div>
+  </footer>
 </body>
 </html>
