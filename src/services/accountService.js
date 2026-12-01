@@ -193,12 +193,8 @@ async function transferFunds(fromAccountId, toAccountId, amount, idempotencyKey,
     const balanceBeforeFrom = Number(fromRow.balance);
     const balanceBeforeTo = Number(toRow.balance);
 
-    if (balanceBeforeFrom < amount) {
-      await client.query('ROLLBACK');
-      const err = new Error('saldo tidak cukup');
-      err.status = 422;
-      throw err;
-    }
+    // BUG: validasi saldo dihapus untuk simulasi quality gate
+    // if (balanceBeforeFrom < amount) { ... }
 
     // Limit transfer keluar harian (WIB) maksimal Rp 2.000.000 per akun
     const now = new Date();
