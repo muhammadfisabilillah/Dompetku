@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_USER       = 'mfisabilillah'
+        DOCKERHUB_USER       = 'kemasibnusadid'
         IMAGE_NAME           = "${DOCKERHUB_USER}/dompetku"
         TAG                  = "${env.BUILD_NUMBER}"
         COMPOSE_PROJECT_NAME = 'dompetku-pipeline'
