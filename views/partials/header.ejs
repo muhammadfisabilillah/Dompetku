@@ -1,0 +1,27 @@
+<% const qs = (typeof api_key !== 'undefined' && api_key) ? '?api_key=' + encodeURIComponent(api_key) : ''; %>
+<% const current = (typeof active !== 'undefined' && active) ? active : ''; %>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= (typeof title !== 'undefined' && title) ? title : 'DompetKu' %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a href="/<%= qs %>" class="brand">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></span>
+        <span>DompetKu<small>E-Wallet Kantin Kampus</small></span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="/<%= qs %>" class="<%= current === 'home' ? 'active' : '' %>"<%= current === 'home' ? ' aria-current="page"' : '' %>>Beranda</a>
+        <a href="/register<%= qs %>" class="<%= current === 'register' ? 'active' : '' %>"<%= current === 'register' ? ' aria-current="page"' : '' %>>Daftar</a>
+        <a href="/balance<%= qs %>" class="<%= current === 'balance' ? 'active' : '' %>"<%= current === 'balance' ? ' aria-current="page"' : '' %>>Cek Saldo</a>
+        <a href="/topup<%= qs %>" class="<%= current === 'topup' ? 'active' : '' %>"<%= current === 'topup' ? ' aria-current="page"' : '' %>>Top Up</a>
+        <a href="/transfer<%= qs %>" class="<%= current === 'transfer' ? 'active' : '' %>"<%= current === 'transfer' ? ' aria-current="page"' : '' %>>Transfer</a>
+        <a href="/transactions<%= qs %>" class="<%= current === 'transactions' ? 'active' : '' %>"<%= current === 'transactions' ? ' aria-current="page"' : '' %>>Riwayat</a>
+      </nav>
+    </div>
+  </header>
