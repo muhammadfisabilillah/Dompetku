@@ -1,0 +1,21 @@
+  <footer>
+    <div class="inner">
+      <span>DompetKu &mdash; E-Wallet Kantin Kampus</span>
+      <span>Tubes 1 Komputasi Awan</span>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.dataset.copyTarget);
+        if (!el || !navigator.clipboard) return;
+        navigator.clipboard.writeText(el.textContent.trim()).then(function () {
+          var lama = btn.textContent;
+          btn.textContent = 'Tersalin';
+          setTimeout(function () { btn.textContent = lama; }, 1500);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

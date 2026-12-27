@@ -32,6 +32,7 @@ COPY --from=prod-deps /app/node_modules ./node_modules
 COPY package.json ./
 COPY src ./src
 COPY views ./views
+COPY public ./public
 COPY migrations ./migrations
 USER node
 EXPOSE 8000

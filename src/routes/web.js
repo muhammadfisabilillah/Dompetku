@@ -28,7 +28,7 @@ router.post('/register', async (req, res) => {
     res.render('register', {
       api_key: row.api_key,
       error: null,
-      success: 'Akun terdaftar. Salin API Key: ' + row.api_key,
+      success: 'Akun terdaftar. Salin API key di bawah ini, lalu lanjutkan ke Cek Saldo.',
     });
   } catch (err) {
     if (err.code === '23505') {
@@ -43,7 +43,8 @@ router.get('/balance', async (req, res) => {
   const apiKey = apiKeyFromReq(req);
   const account = await query('SELECT id, name, balance FROM accounts WHERE api_key = $1', [apiKey]);
   if (account.rows.length === 0) {
-    return res.render('balance', { api_key: apiKey, account: null, error: 'API key tidak valid' });
+    // Tanpa key sama sekali cukup tampilkan form; error hanya bila key diisi tapi salah.
+    return res.render('balance', { api_key: apiKey, account: null, error: apiKey ? 'API key tidak valid' : null });
   }
   res.render('balance', {
     api_key: apiKey,
@@ -188,7 +189,7 @@ router.get('/transactions', async (req, res) => {
   const apiKey = apiKeyFromReq(req);
   const account = await query('SELECT id, name FROM accounts WHERE api_key = $1', [apiKey]);
   if (account.rows.length === 0) {
-    return res.render('transactions', { api_key: apiKey, account: null, transactions: [], error: 'API key tidak valid' });
+    return res.render('transactions', { api_key: apiKey, account: null, transactions: [], error: apiKey ? 'API key tidak valid' : null });
   }
   const accId = account.rows[0].id;
   const result = await query(

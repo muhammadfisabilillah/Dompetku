@@ -1,84 +1,40 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DompetKu - Transfer</title>
-  <style>
-    :root{
-      --primary:#6366f1; --primary-d:#4f46e5; --card:#fff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0;
-      --ok-bg:#ecfdf5; --ok:#047857; --ok-line:#a7f3d0; --err-bg:#fef2f2; --err:#b91c1c; --err-line:#fecaca;
-      --shadow:0 10px 30px -12px rgba(15,23,42,.25);
-    }
-    *{box-sizing:border-box;}
-    body{margin:0; font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; color:var(--text);
-      background:linear-gradient(160deg,#eef2ff 0%,#f8fafc 40%,#eef2ff 100%); min-height:100vh; display:flex; flex-direction:column;}
-    .topbar{background:rgba(255,255,255,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10;}
-    .topbar .inner{max-width:880px; margin:0 auto; padding:.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;}
-    .brand{display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--text); font-weight:800; font-size:1.15rem;}
-    .brand .logo{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg,var(--primary),#8b5cf6); color:#fff; font-weight:900; box-shadow:0 6px 16px -4px rgba(99,102,241,.6);}
-    nav{display:flex; gap:.35rem; flex-wrap:wrap;}
-    nav a{text-decoration:none; color:var(--muted); font-weight:600; font-size:.9rem; padding:.5rem .85rem; border-radius:999px; transition:.18s;}
-    nav a:hover{background:#eef2ff; color:var(--primary-d);}
-    nav a.active{background:linear-gradient(135deg,var(--primary),#8b5cf6); color:#fff; box-shadow:0 6px 16px -6px rgba(99,102,241,.7);}
-    main{flex:1; width:100%; max-width:520px; margin:0 auto; padding:2rem 1.25rem;}
-    .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:1.75rem; box-shadow:var(--shadow);}
-    h1{margin:0 0 1.25rem; font-size:1.5rem; letter-spacing:-.02em;}
-    label{display:block; margin-bottom:.35rem; font-size:.9rem; font-weight:600; color:#334155;}
-    input{width:100%; padding:.7rem .85rem; border:1px solid #cbd5e1; border-radius:11px; font-size:.95rem; margin-bottom:1rem; transition:.18s;}
-    input:focus{outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(99,102,241,.18);}
-    button{width:100%; padding:.8rem; border:none; border-radius:12px; background:linear-gradient(135deg,var(--primary),#8b5cf6); color:#fff; font-size:1rem; font-weight:700; cursor:pointer; box-shadow:0 8px 20px -8px rgba(99,102,241,.8); transition:.18s;}
-    button:hover{transform:translateY(-1px);}
-    .result{padding:.85rem 1rem; border-radius:12px; font-size:.9rem; margin-bottom:1.25rem; border:1px solid;}
-    .result.ok{background:var(--ok-bg); color:var(--ok); border-color:var(--ok-line);}
-    .result.err{background:var(--err-bg); color:var(--err); border-color:var(--err-line);}
-    .muted{color:var(--muted); font-size:.9rem;}
-    footer{background:rgba(255,255,255,.7); border-top:1px solid var(--line); padding:1.25rem;}
-    footer .inner{max-width:880px; margin:0 auto; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; color:var(--muted); font-size:.85rem;}
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="inner">
-      <a href="/" class="brand"><div class="logo">D</div>DompetKu</a>
-      <nav>
-        <a href="/<%= api_key ? '?api_key=' + api_key : '' %>">Beranda</a>
-        <a href="/register<%= api_key ? '?api_key=' + api_key : '' %>">Daftar</a>
-        <a href="/balance<%= api_key ? '?api_key=' + api_key : '' %>">Cek Saldo</a>
-        <a href="/topup<%= api_key ? '?api_key=' + api_key : '' %>">Top Up</a>
-        <a href="/transfer<%= api_key ? '?api_key=' + api_key : '' %>" class="active">Transfer</a>
-        <a href="/transactions<%= api_key ? '?api_key=' + api_key : '' %>">Riwayat</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <div class="card">
+<%- include('partials/header', { title: 'DompetKu - Transfer', active: 'transfer' }) %>
+<main>
+  <div class="container narrow">
+    <section class="card">
       <h1>Transfer</h1>
-      <% if (error) { %><div class="result err"><%- error %></div><% } %>
-      <% if (success) { %><div class="result ok"><%- success %></div><% } %>
+      <p class="subtitle">Kirim saldo ke akun lain. Minimal Rp 1.000, maksimal total keluar Rp 2.000.000 per hari.</p>
+
+      <% if (error) { %><div class="result err" role="alert"><%= error %></div><% } %>
+      <% if (success) { %><div class="result ok" role="status"><%= success %></div><% } %>
 
       <form method="POST" action="/transfer">
-        <input type="hidden" name="api_key" value="<%- api_key %>">
-        <label>ID Akun Pengirim</label>
-        <input type="number" name="from_account_id" placeholder="ID akun Anda" required>
-        <label>ID Akun Penerima</label>
-        <input type="number" name="to_account_id" placeholder="ID akun tujuan" required>
-        <label>Jumlah (min Rp 1.000)</label>
-        <input type="number" name="amount" placeholder="10000" required>
-        <label>Idempotency Key (opsional)</label>
-        <input type="text" name="idempotency_key" placeholder="tidak wajib diisi">
+        <label for="api_key">API Key Pengirim</label>
+        <input id="api_key" type="text" name="api_key" value="<%= api_key %>" placeholder="Tempel API key akun pengirim" autocomplete="off" required>
+        <p class="hint">Harus milik akun pengirim di bawah.</p>
+
+        <label for="from_account_id">ID Akun Pengirim</label>
+        <input id="from_account_id" type="number" name="from_account_id" min="1" step="1" inputmode="numeric" placeholder="ID akunmu" required>
+
+        <label for="to_account_id">ID Akun Penerima</label>
+        <input id="to_account_id" type="number" name="to_account_id" min="1" step="1" inputmode="numeric" placeholder="ID akun tujuan" required>
+        <p class="hint">Tidak boleh sama dengan akun pengirim.</p>
+
+        <label for="amount">Jumlah Transfer (Rp)</label>
+        <input id="amount" type="number" name="amount" min="1000" step="1" inputmode="numeric" placeholder="10000" required>
+        <p class="hint">Minimal Rp 1.000, bilangan bulat, dan tidak melebihi saldo.</p>
+
+        <label for="idempotency_key">Idempotency Key <span class="muted">(opsional)</span></label>
+        <input id="idempotency_key" type="text" name="idempotency_key" placeholder="Kosongkan bila tidak perlu" autocomplete="off">
+        <p class="hint">Bila diisi, pengiriman ulang dengan key yang sama tidak diproses dua kali.</p>
+
         <button type="submit">Transfer Sekarang</button>
       </form>
-      <p class="muted">Aturan: saldo cukup, tidak boleh transfer ke akun sendiri, batas transfer keluar Rp 2.000.000 per hari.</p>
-    </div>
-  </main>
 
-  <footer>
-    <div class="inner">
-      <span>DompetKu &mdash; E-Wallet Kantin Kampus</span>
-      <span>Tubes 1 Komputasi Awan</span>
-    </div>
-  </footer>
-</body>
-</html>
+      <% if (success) { %>
+        <div class="btn-row"><a class="btn secondary" href="/balance?api_key=<%= encodeURIComponent(api_key) %>">Cek Saldo Terbaru</a></div>
+      <% } %>
+    </section>
+  </div>
+</main>
+<%- include('partials/footer') %>
