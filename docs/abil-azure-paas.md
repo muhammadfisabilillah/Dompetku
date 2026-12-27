@@ -3,14 +3,16 @@
 Hanya bagian Abil. VM/NSG/Docker adalah bagian Arya (IaaS) — di portal
 sudah terlihat Arya membuat `vm-k3-dompetku` di resource group yang sama.
 
-Pemegang subscription Azure: **Rafi Syeghani** (Owner di level langganan,
-akun Telkom University). Abil dan Arya diberi role **Contributor** di level
-resource group `rg-k3-dompetku`, jadi Abil bisa membuat App Service Plan,
-Web App, dan Flexible Server **di dalam RG itu**, tetapi tidak bisa membuat
-RG baru, mengatur IAM/budget alert, atau menghapus subscription — itu
-wewenang Owner (Rafi). Catatan: nama Kemas tidak muncul di daftar penetapan
-peran pada screenshot IAM RG ini; bila Kemas tetap Cloud Lead sesuai
-pembagian peran, minta Rafi menambahkan dia juga.
+Pemilik subscription Azure: **Rafi Syeghani** (Owner di level langganan,
+akun Telkom University). Akun kating ini dipinjam kelompok karena kredit
+Azure for Students kelompok sudah habis, dan yang mengoperasikannya adalah
+**Kemas** selaku Cloud Lead — jadi di portal Kemas login sebagai Rafi, dan
+screenshot IAM menampilkan nama Rafi, bukan penambahan orang baru.
+Abil dan Arya diberi role **Contributor** di level resource group
+`rg-k3-dompetku`, jadi Abil bisa membuat App Service Plan, Web App, dan
+Flexible Server **di dalam RG itu**, tetapi tidak bisa membuat RG baru,
+mengatur IAM/budget alert, atau menghapus subscription — itu wewenang
+pemilik langganan yang dioperasikan Kemas.
 
 Placeholder di bawah sudah memakai nama RG asli; nama Web App dan Flexible
 Server harus unik global dan nama Web App harus sama persis dengan
@@ -107,6 +109,6 @@ konfigurasi Web App, run GitHub Actions hijau, firewall database,
 respons `/health`, dan bukti tantangan K03 (firewall Azure-only +
 `require_secure_transport ON` + `DB_SSL=true`).
 
-Selesai bagian Abil: serahkan nama resource ke Owner subscription (Rafi)
-untuk laporan dan penghapusan resource setelah penilaian. Jangan hapus
-resource sendiri.
+Selesai bagian Abil: serahkan nama resource ke Kemas (mengoperasikan akun
+Owner Rafi) untuk laporan dan penghapusan resource setelah penilaian.
+Jangan hapus resource sendiri.
