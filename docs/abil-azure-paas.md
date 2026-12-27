@@ -1,17 +1,26 @@
 # Checklist Azure PaaS — Abil (PaaS & Azure Challenge Engineer)
 
-Hanya bagian Abil. Resource group, langganan, IAM, budget, dan penghapusan
-resource di akhir adalah bagian Kemas (Cloud Lead); VM/NSG/Docker adalah
-bagian Arya (IaaS). Minta Kemas membuatkan resource group + tag, lalu kerjakan:
+Hanya bagian Abil. VM/NSG/Docker adalah bagian Arya (IaaS) — di portal
+sudah terlihat Arya membuat `vm-k3-dompetku` di resource group yang sama.
 
-Ganti placeholder berikut dengan nama asli kelompok (nama Web App unik global,
-harus sama di workflow `.github/workflows/azure-paas.yml`):
+Pemegang subscription Azure: **Rafi Syeghani** (Owner di level langganan,
+akun Telkom University). Abil dan Arya diberi role **Contributor** di level
+resource group `rg-k3-dompetku`, jadi Abil bisa membuat App Service Plan,
+Web App, dan Flexible Server **di dalam RG itu**, tetapi tidak bisa membuat
+RG baru, mengatur IAM/budget alert, atau menghapus subscription — itu
+wewenang Owner (Rafi). Catatan: nama Kemas tidak muncul di daftar penetapan
+peran pada screenshot IAM RG ini; bila Kemas tetap Cloud Lead sesuai
+pembagian peran, minta Rafi menambahkan dia juga.
 
-- `<RG>` = resource group dari Kemas
-- `<APP>` = nama Web App, mis. `dompetku-paas-k03`
+Placeholder di bawah sudah memakai nama RG asli; nama Web App dan Flexible
+Server harus unik global dan nama Web App harus sama persis dengan
+`.github/workflows/azure-paas.yml`:
+
+- `<RG>` = `rg-k3-dompetku` (sudah pasti)
+- `<APP>` = nama Web App yang kamu buat, mis. `dompetku-paas-k03`
 - `<PLAN>` = App Service Plan, mis. `plan-dompetku-k03`
 - `<DBSERVER>` = Flexible Server, mis. `dompetku-paas-k03`
-- `<REGION>` = region yang dipakai Kemas (subscription Azure for Students)
+- `<REGION>` = region RG `rg-k3-dompetku` (cek di Overview RG di portal)
 
 ## 1. App Service Plan + Web App (Linux, Node 22)
 
@@ -98,5 +107,6 @@ konfigurasi Web App, run GitHub Actions hijau, firewall database,
 respons `/health`, dan bukti tantangan K03 (firewall Azure-only +
 `require_secure_transport ON` + `DB_SSL=true`).
 
-Selesai bagian Abil: serahkan nama resource ke Kemas untuk laporan dan
-penghapusan resource setelah penilaian. Jangan hapus resource sendiri.
+Selesai bagian Abil: serahkan nama resource ke Owner subscription (Rafi)
+untuk laporan dan penghapusan resource setelah penilaian. Jangan hapus
+resource sendiri.
