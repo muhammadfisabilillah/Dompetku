@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 env:
-  AZURE_WEBAPP_NAME: dompetku-paas-k03 # GANTI dengan nama Web App kamu
+  AZURE_WEBAPP_NAME: dompetku-k3-paas
   NODE_VERSION: '22'
 
 jobs:
