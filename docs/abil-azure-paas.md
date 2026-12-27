@@ -22,7 +22,8 @@ Server harus unik global dan nama Web App harus sama persis dengan
 - `<APP>` = nama Web App yang kamu buat, mis. `dompetku-paas-k03`
 - `<PLAN>` = App Service Plan, mis. `plan-dompetku-k03`
 - `<DBSERVER>` = Flexible Server, mis. `dompetku-paas-k03`
-- `<REGION>` = region RG `rg-k3-dompetku` (cek di Overview RG di portal)
+- `<REGION>` = `Indonesia Central` (region RG `rg-k3-dompetku`, sama dengan
+  VM Arya; subscription Azure for Students, tag RG `project: dompetku`)
 
 ## 1. App Service Plan + Web App (Linux, Node 22)
 
