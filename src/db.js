@@ -1,12 +1,18 @@
 require('./env');
 const { Pool } = require('pg');
 
+// Azure Database for PostgreSQL Flexible Server mewajibkan TLS (Tantangan K03).
+// Lokal/Docker (DB_SSL tidak di-set) tetap tanpa TLS seperti sebelumnya.
+const useSsl =
+  process.env.DB_SSL === 'true' || process.env.PGSSLMODE === 'require';
+
 const pool = new Pool({
   host: process.env.DB_HOST,
   port: parseInt(process.env.DB_PORT || '5432', 10),
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+  ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
   max: 10,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 5000,
